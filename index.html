@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Community Care — Non-Profit Organization</title>
+    <meta name="description" content="Community Care: mission, events, donation options and volunteer opportunities." />
+    <style>
+        :root{
+            --accent:#1e90ff;
+            --muted:#666;
+            --bg:#f8fafc;
+            --card:#fff;
+            --radius:10px;
+            --max-width:1000px;
+            font-family: system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+        }
+        html,body{height:100%}
+        body{
+            margin:0;
+            background:linear-gradient(180deg,#f8fafc, #ffffff);
+            color:#0b1220;
+            display:flex;
+            align-items:flex-start;
+            justify-content:center;
+            padding:24px;
+            -webkit-font-smoothing:antialiased;
+        }
+        .container{
+            width:100%;
+            max-width:var(--max-width);
+        }
+        header{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:16px;
+            margin-bottom:20px;
+        }
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+        .logo{
+            width:56px;
+            height:56px;
+            background:var(--accent);
+            border-radius:12px;
+            display:inline-grid;
+            place-items:center;
+            color:white;
+            font-weight:700;
+            font-size:20px;
+            box-shadow:0 6px 18px rgba(30,144,255,0.12);
+        }
+        h1{margin:0;font-size:20px}
+        nav a{margin-left:12px;color:var(--accent);text-decoration:none;font-weight:600}
+        main{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+        @media (max-width:900px){ main{grid-template-columns:1fr} nav{display:none} }
+        section.card{
+            background:var(--card);
+            padding:18px;
+            border-radius:var(--radius);
+            box-shadow:0 6px 18px rgba(11,18,32,0.04);
+            margin-bottom:16px;
+        }
+        .lead{color:var(--muted);margin-top:6px;font-size:14px}
+        /* Events */
+        .events{display:grid;gap:12px}
+        .event{
+            display:flex;
+            gap:12px;
+            align-items:center;
+            border-radius:10px;
+            padding:12px;
+            background:linear-gradient(0deg,#ffffff,#fbfdff);
+            border:1px solid rgba(11,18,32,0.04);
+        }
+        .date{
+            min-width:72px;
+            text-align:center;
+            background:linear-gradient(180deg,#eef6ff,#ffffff);
+            border-radius:8px;
+            padding:8px 6px;
+            font-weight:700;
+            color:var(--accent);
+            box-shadow:inset 0 -6px 10px rgba(30,144,255,0.03);
+        }
+        .event h4{margin:0;font-size:16px}
+        .muted{color:var(--muted);font-size:13px}
+        .btn{
+            display:inline-block;
+            background:var(--accent);
+            color:white;
+            padding:8px 12px;
+            border-radius:8px;
+            text-decoration:none;
+            border:0;
+            cursor:pointer;
+            font-weight:700;
+        }
+        .btn.secondary{background:#eef6ff;color:var(--accent);border:1px solid rgba(30,144,255,0.12)}
+        /* forms */
+        form{display:grid;gap:10px}
+        label{font-size:13px}
+        input[type="text"],input[type="email"],select,textarea{
+            padding:10px;border-radius:8px;border:1px solid #e6eef7;background:#fcfdff;
+            font-size:14px;
+        }
+        .row{display:flex;gap:8px}
+        .row .col{flex:1}
+        footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+        .small{font-size:13px;color:var(--muted)}
+        .donation-amounts{display:flex;gap:8px;flex-wrap:wrap}
+        .amount{padding:10px 12px;border-radius:8px;border:1px solid #e5eef8;background:#fff;cursor:pointer}
+        .amount.active{background:var(--accent);color:white;border-color:transparent}
+        .thankyou{display:none;padding:12px;border-radius:8px;background:#f0fff6;border:1px solid #bff0d1;color:#036a2b}
+    </style>
+</head>
+<body>
+    <div class="container" role="main">
+        <header>
+            <div class="brand">
+                <div class="logo" aria-hidden="true">CC</div>
+                <div>
+                    <h1>Community Care</h1>
+                    <div class="lead">Supporting local families through education, food, and shelter programs.</div>
+                </div>
+            </div>
+            <nav aria-label="Main navigation">
+                <a href="#mission">Mission</a>
+                <a href="#events">Events</a>
+                <a href="#donate">Donate</a>
+                <a href="#volunteer">Volunteer</a>
+            </nav>
+        </header>
+
+        <main>
+            <div>
+                <section id="mission" class="card" aria-labelledby="mission-heading">
+                    <h2 id="mission-heading">Our Mission</h2>
+                    <p class="small">
+                        Community Care empowers vulnerable families by providing educational resources,
+                        food security, and temporary shelter. We collaborate with volunteers and partners
+                        to build a resilient, compassionate community.
+                    </p>
+                </section>
+
+                <section id="events" class="card" aria-labelledby="events-heading">
+                    <h2 id="events-heading">Upcoming Events</h2>
+                    <p class="lead">Join us to make an impact. RSVP to save your spot.</p>
+
+                    <div class="events" id="events-list">
+                        <article class="event" data-event-id="1">
+                            <div class="date" aria-hidden="true"><div>Sat</div><div style="font-size:14px">Dec 14</div></div>
+                            <div style="flex:1">
+                                <h4>Winter Food Drive</h4>
+                                <div class="muted">Community Center — 10:00 AM</div>
+                                <p class="small">Collecting and distributing non-perishable food to families in need.</p>
+                            </div>
+                            <div>
+                                <button class="btn" onclick="rsvp(1)">RSVP</button>
+                            </div>
+                        </article>
+
+                        <article class="event" data-event-id="2">
+                            <div class="date" aria-hidden="true"><div>Sun</div><div style="font-size:14px">Jan 12</div></div>
+                            <div style="flex:1">
+                                <h4>Adult Literacy Workshop</h4>
+                                <div class="muted">Library Hall — 1:00 PM</div>
+                                <p class="small">Volunteer tutors help adults build reading and digital skills.</p>
+                            </div>
+                            <div>
+                                <button class="btn" onclick="rsvp(2)">RSVP</button>
+                            </div>
+                        </article>
+
+                        <article class="event" data-event-id="3">
+                            <div class="date" aria-hidden="true"><div>Sat</div><div style="font-size:14px">Feb 8</div></div>
+                            <div style="flex:1">
+                                <h4>Winter Shelter Setup</h4>
+                                <div class="muted">Warehouse — 9:00 AM</div>
+                                <p class="small">Help prepare sleeping areas and distribute warm gear.</p>
+                            </div>
+                            <div>
+                                <button class="btn" onclick="rsvp(3)">RSVP</button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div id="rsvp-msg" class="small" aria-live="polite" style="margin-top:10px"></div>
+                </section>
+
+                <section id="volunteer" class="card" aria-labelledby="volunteer-heading">
+                    <h2 id="volunteer-heading">Volunteer Opportunities</h2>
+                    <p class="lead">We welcome volunteers of all backgrounds. Tell us your interests and availability.</p>
+
+                    <form id="volunteer-form" onsubmit="submitVolunteer(event)">
+                        <div class="row">
+                            <div class="col">
+                                <label for="v-name">Full name</label>
+                                <input id="v-name" name="name" type="text" required />
+                            </div>
+                            <div class="col">
+                                <label for="v-email">Email</label>
+                                <input id="v-email" name="email" type="email" required />
+                            </div>
+                        </div>
+
+                        <label for="v-area">Areas of interest</label>
+                        <select id="v-area" name="area" required>
+                            <option value="">Select one</option>
+                            <option>Food distribution</option>
+                            <option>Teaching / tutoring</option>
+                            <option>Shelter support</option>
+                            <option>Fundraising & events</option>
+                            <option>Administration</option>
+                        </select>
+
+                        <label for="v-msg">Availability & message (optional)</label>
+                        <textarea id="v-msg" name="message" rows="3" placeholder="Weekends, evenings, etc."></textarea>
+
+                        <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+                            <button class="btn" type="submit">Sign Up</button>
+                            <div id="volunteer-result" class="small" aria-live="polite"></div>
+                        </div>
+                    </form>
+                </section>
+
+            </div>
+
+            <aside>
+                <section id="donate" class="card" aria-labelledby="donate-heading">
+                    <h2 id="donate-heading">Donate</h2>
+                    <p class="small">Your donations fund programs and keep our services running.</p>
+
+                    <form id="donate-form" onsubmit="submitDonation(event)">
+                        <div class="donation-amounts" role="list">
+                            <button type="button" class="amount" data-amount="2250">Rs.2250</button>
+                            <button type="button" class="amount" data-amount="4500">Rs.4500</button>
+                            <button type="button" class="amount" data-amount="9000">Rs.9000</button>
+                            <button type="button" class="amount" data-amount="22500">Rs.22500</button>
+                            <input id="amount-custom" name="amount" type="text" placeholder="Custom" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e5eef8;background:#fff" />
+                        </div>
+
+                        <label for="donor-name">Name</label>
+                        <input id="donor-name" name="name" type="text" required />
+
+                        <label for="donor-email">Email</label>
+                        <input id="donor-email" name="email" type="email" required />
+
+                        <label for="donation-type">Donation type</label>
+                        <select id="donation-type" name="type" required>
+                            <option value="one-time">One-time</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+
+                        <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+                            <button class="btn" type="submit">Donate</button>
+                            <div id="donation-result" class="small" aria-live="polite"></div>
+                        </div>
+
+                        <div id="thankyou" class="thankyou" role="status" aria-live="polite"></div>
+                    </form>
+
+                    <p class="small" style="margin-top:8px">We use secure payment partners for transactions. This form simulates a donation for demo purposes.</p>
+                </section>
+
+                <section class="card">
+                    <h3>Contact</h3>
+                    <p class="small">Email: info@communitycare.org<br>Phone: (555) 123-4567</p>
+                </section>
+
+                <footer>
+                    <div class="small">Community Care — Registered Non-Profit • Privacy and transparency are important to us.</div>
+                </footer>
+            </aside>
+        </main>
+    </div>
+
+    <script>
+        // Basic interactivity: RSVP, donation and volunteer form handlers
+        function rsvp(id){
+            const eventEl = document.querySelector('.event[data-event-id="'+id+'"] h4');
+            const title = eventEl ? eventEl.textContent : 'event';
+            const msg = 'Thanks — you have RSVP’d for "' + title + '". We will email details.';
+            const out = document.getElementById('rsvp-msg');
+            out.textContent = msg;
+        }
+
+        // Donation amount buttons
+        document.querySelectorAll('.amount').forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                document.querySelectorAll('.amount').forEach(b=>b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('amount-custom').value = btn.dataset.amount;
+            });
+        });
+
+        function submitDonation(e){
+            e.preventDefault();
+            const form = e.target;
+            const name = form.name.value.trim();
+            const email = form.email.value.trim();
+            const amountVal = (form.amount && form.amount.value) || document.getElementById('amount-custom').value;
+            const amount = parseFloat(amountVal);
+            const result = document.getElementById('donation-result');
+            const thank = document.getElementById('thankyou');
+
+            if(!name || !email || !amount || isNaN(amount) || amount <= 0){
+                result.textContent = 'Please enter a valid name, email, and donation amount.';
+                result.style.color = 'crimson';
+                return;
+            }
+            result.textContent = '';
+            // Simulate submission
+            thank.style.display = 'block';
+            thank.textContent = 'Thank you, ' + name + '! We received your ' + (form.type.value === 'monthly' ? 'monthly' : 'one-time')
+                                                + ' gift of $' + amount.toFixed(2) + '. A confirmation email will be sent to ' + email + '.';
+            form.reset();
+            document.querySelectorAll('.amount').forEach(b=>b.classList.remove('active'));
+            setTimeout(()=>{ thank.style.display = 'none'; }, 8000);
+        }
+
+        function submitVolunteer(e){
+            e.preventDefault();
+            const name = document.getElementById('v-name').value.trim();
+            const email = document.getElementById('v-email').value.trim();
+            const area = document.getElementById('v-area').value;
+            const out = document.getElementById('volunteer-result');
+
+            if(!name || !email || !area){
+                out.textContent = 'Please complete required fields.';
+                out.style.color = 'crimson';
+                return;
+            }
+            out.style.color = '';
+            out.textContent = 'Thanks ' + name + '! We will reach out to ' + email + ' with next steps.';
+            e.target.reset();
+            setTimeout(()=>{ out.textContent = ''; },6000);
+        }
+
+        // Progressive enhancement: ensure custom amount maps to input name=amount
+        (function ensureAmountInput(){
+            const custom = document.getElementById('amount-custom');
+            if(!custom) return;
+            // make sure it's part of the donation form under name "amount"
+            if(!custom.getAttribute('name')) custom.setAttribute('name','amount');
+        })();
+    </script>
+</body>
+</html></div></article>
